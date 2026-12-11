@@ -1,107 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="description"
-    content="Open source engineering, telemetry hardware, and 3D printed components for makers and motorsport." />
-  <meta name="robots" content="index,follow" />
-  <title>eChook - Open Source Engineering & Telemetry</title>
-  <link rel="icon" type="image/jpeg" href="/img/favicon.jpeg" />
-  <link rel="shortcut icon" href="img/favicon.ico" type="image/vnd.microsoft.icon">
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="css/redesign.css" type="text/css">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <!-- Scripts -->
-  <script type='text/javascript' src="scripts/script.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eChook</title>
+<meta name="description" content="eChook: Greenpower race telemetry, home energy tools and other (mostly) open source projects.">
+<link rel="icon" type="image/jpeg" href="img/favicon.jpeg">
+<link rel="canonical" href="https://www.echook.uk/">
+<meta property="og:title" content="eChook">
+<meta property="og:description" content="Greenpower race telemetry, home energy tools and other (mostly) open source projects.">
+<meta property="og:url" content="https://www.echook.uk/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#101010">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="scripts/board.js" defer></script>
+<script src="widgets/echook-news.js" defer></script>
 </head>
+<body>
 
-<body id="body">
-  <!-- Navigation -->
-  <nav class="main-nav">
-    <a class="logo" href="/">eChook</a>
-    <ul class="nav-links">
-      <li id="nav-home" class="active"><a href="/">Home</a></li>
-      <li class="dropdown">
-        <a href="greenpower.html">Greenpower</a>
-        <ul class="dropdown-content">
-          <li><a href="https://docs.echook.uk" target="_blank">Documentation</a></li>
-          <li><a href="https://echook.boards.net" target="_blank">Forum</a></li>
-          <li><a href="https://data.echook.uk">Live Data</a></li>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">eChook</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#greenpower">Greenpower</a>
+      <a href="#energy">Home energy</a>
+      <a href="#bms">BMS</a>
+      <a href="#esphome">ESPHome</a>
+      <a href="#projects">Projects</a>
+      <a href="#news">News</a>
+      <a class="ext" href="https://shop.echook.uk">Shop</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero" id="hero">
+  <svg id="board" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h1>Race telemetry, home energy tools and open hardware</h1>
+    <p class="lede">eChook started in 2018 as a data logger for Greenpower electric racing, and has grown into a range of (mostly) open source hardware and software for education, energy and the home.</p>
+    <div class="routes" id="routes">
+      <a class="route" href="#greenpower"><span class="pad"></span><h3>Greenpower telemetry</h3><p>The eChook Nano board, OMNI app and eChook Live: data logging and live pit-wall data for F24 and F24+ teams.</p><span class="go">For teams →</span></a>
+      <a class="route" href="#energy"><span class="pad"></span><h3>Home energy <span class="tag beta">BETA</span></h3><p>Insuliser for whole-house heat loss, and SolarPear for planning solar PV.</p><span class="go">Try the tools →</span></a>
+      <a class="route" href="#bms"><span class="pad"></span><h3>BMS comms board</h3><p>An open source battery management board for Tesla and other module-level BMS boards, evolved from SimpBMS.</p><span class="go">See the board →</span></a>
+      <a class="route" href="#esphome"><span class="pad"></span><h3>ESPHome boards <span class="tag soon">COMING SOON</span></h3><p>Open source boards designed to run ESPHome.</p><span class="go">Find out more →</span></a>
+      <a class="route" href="#projects"><span class="pad"></span><h3>Other projects</h3><p>3D printed parts and anything else that doesn't fit above.</p><span class="go">See projects →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="greenpower">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Greenpower telemetry</h2>
+      <p>Hardware on the car, an app on the driver's phone and a live data view for the rest of the team.</p>
+    </div>
+    <div class="keys">
+      <a class="key" href="https://docs.echook.uk">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 10h12a4 4 0 0 1 4 4v26a3 3 0 0 0-3-3H8z"/><path d="M40 10H28a4 4 0 0 0-4 4v26a3 3 0 0 1 3-3h13z"/></svg>
+        <span><strong>Documentation</strong><span>Build, wire up and set up the eChook Nano</span></span>
+      </a>
+      <a class="key" href="https://live.echook.uk">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="9" width="38" height="25" rx="3"/><path d="M17 41h14M24 34v7"/><path d="M10 27l7-7 5 4 7-9 5 5 5-3"/></svg>
+        <span><strong>eChook Live</strong><span>Live and recorded data, with a demo mode</span></span>
+      </a>
+      <a class="key" href="https://shop.echook.uk">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 8h6l5 24h22l4-16H14"/><circle cx="19" cy="39" r="3"/><circle cx="36" cy="39" r="3"/></svg>
+        <span><strong>eChook shop</strong><span>Boards, spares, upgrades and printed parts</span></span>
+      </a>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="14" width="36" height="28" rx="3"/><rect x="21" y="22" width="14" height="12" rx="1.5"/><path d="M16 14V8M24 14V8M32 14V8M40 14V8M16 48v-6M24 48v-6M32 48v-6M40 48v-6"/></svg>
+        <h3>1. The board</h3>
+        <p>The eChook Nano V2.1 reads battery voltages, current, throttle, brake, two temperatures and two speeds. Teams build the wiring loom and mount the sensors themselves, and most of the learning happens there.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2"><rect x="17" y="6" width="22" height="44" rx="4"/><path d="M24 44h8"/><path d="M21 30l5-6 4 4 6-8"/></svg>
+        <h3>2. The OMNI app</h3>
+        <p>OMNI, by the Banchory Greenpower team, connects to the board over Bluetooth, logs everything and adds the phone's GPS.</p>
+        <p class="note"><span class="tag beta">NOTE</span><span>OMNI runs on Android only. There is no iOS app.</span></p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="46" height="30" rx="3"/><path d="M20 48h16M28 40v8"/><path d="M11 32l8-8 6 5 8-11 6 6 6-4"/></svg>
+        <h3>3. eChook Live <span class="tag live">LIVE</span></h3>
+        <p>Watch the car in real time from the pits, replay sessions afterwards, and dig into battery and lap analytics.</p>
+      </div>
+    </div>
+
+    <div class="buy">
+      <div class="card"><h3>Boards, spares and upgrades</h3><p>Bare Nano boards, sensor breakouts, cases and replacement parts.</p><a class="btn pri ext" href="https://shop.echook.uk">eChook shop </a></div>
+      <div class="card"><h3>Full kit</h3><p>The board, sensors and everything else you need, sold by Greenpower.</p><a class="btn ext" href="https://www.greenpower.co.uk/product/340">Greenpower shop </a></div>
+      <div class="card"><h3>Try it first</h3><p>eChook Live has a demo mode with recorded race data, so you can explore before you buy.</p><a class="btn ext" href="https://live.echook.uk">Live demo </a></div>
+    </div>
+
+    <div class="links">
+      <a class="btn ext" href="https://echook.boards.net">Community forum </a>
+      <a class="btn ext" href="https://github.com/eChook/eChook-Arduino-Nano">Firmware on GitHub </a>
+      <a class="btn ext" href="https://www.printables.com/search?q=echook">Printable cases and mounts </a>
+    </div>
+  </div>
+</section>
+
+<section class="band energy" id="energy">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Home energy <span class="tag beta">BETA</span></h2>
+      <p>Free browser tools for planning a more efficient house. Both are new and still changing, so expect rough edges, and please tell me when something breaks.</p>
+    </div>
+    <div class="two">
+      <article class="proj">
+        <div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="heat" x1="0" x2="1"><stop offset="0" stop-color="#cb1557"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><rect x="0" y="0" width="400" height="150" fill="url(#heat)" opacity=".14"/><g stroke="var(--line)" stroke-width="2"><rect x="110" y="20" width="36" height="110" fill="light-dark(#e7e5e4,#3f3f46)"/><rect x="146" y="20" width="90" height="110" fill="light-dark(#fde68a,#78350f)" opacity=".9"/><rect x="236" y="20" width="22" height="110" fill="light-dark(#d4d4d8,#52525b)"/><rect x="258" y="20" width="30" height="110" fill="light-dark(#e7e5e4,#3f3f46)"/></g><path d="M40 52C80 52 100 56 128 60S200 92 246 98 300 104 360 106" fill="none" stroke="var(--pk)" stroke-width="3"/></svg></div>
+        <div class="body">
+          <h3>Insuliser</h3>
+          <p>A complete heat loss assessment for a house that takes thermal mass into account, working out the decrement delay and thermal decrement of each wall and roof build-up.</p>
+          <div class="row"><a class="btn pri ext" href="https://gryphonr.github.io/insulation-visualiser/">Open Insuliser </a><a class="btn ext" href="https://github.com/GryphonR/insulation-visualiser">Code </a></div>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="art"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M-600 136H1000" stroke="var(--line)"/><path d="M90 136V88L200 34L310 88V136Z" fill="var(--surf)" stroke="var(--line)" stroke-width="2"/><g fill="color-mix(in srgb,var(--p) 80%,#000)"><path d="M276 84l-30-15v20l30 15z"/><path d="M242 67l-30-15v20l30 15z"/><path d="M208 50l-8-4v20l8 4z"/></g><g stroke="#fff" stroke-width="1" opacity=".35"><path d="M261 76v21M227 59v21"/></g><circle cx="352" cy="48" r="14" fill="#fbbf24"/></svg></div>
+        <div class="body">
+          <h3>SolarPear</h3>
+          <p>Pair the right panels with your roof and the right controller with your panels. Lay out each roof, check every string's voltage and current against the controller's limits, and get a bill of materials.</p>
+          <div class="row"><a class="btn pri ext" href="https://solarpear.echook.uk">Open SolarPear </a><a class="btn ext" href="https://github.com/GryphonR/Solar-Pear">Code </a></div>
+        </div>
+      </article>
+    </div>
+    <p class="beta-note">While they're in beta, check the numbers with a professional before you buy anything.</p>
+  </div>
+</section>
+
+<section class="band" id="bms">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>BMS comms board</h2>
+      <p>It started as a remake of the open source SimpBMS, moving it off a discontinued development board, and then snowballed. It stays compatible with SimpBMS's connectors but adds isolation, protection and a lot more I/O.</p>
+    </div>
+    <div class="two wide">
+      <div class="card"><h3>What's on the board</h3>
+        <ul class="feat">
+          <li>Teensy 4.1 with SD card logging, real-time clock timestamps and an I2C header for an OLED display.</li>
+          <li>Three CAN buses, all ESD protected, one electrically isolated for battery module comms, each with switchable termination.</li>
+          <li>Isolated 5 V UART for Tesla battery modules, plus RS-485 / Modbus for Victron and other industrial kit.</li>
+          <li>Four 12 V 5 A high side drivers (monitored) and four 5 A low side drivers (PWM ready), with over-current, short circuit and over-temperature protection.</li>
+          <li>Inputs protected up to 24 V, a warning buzzer and a very bright red warning LED.</li>
         </ul>
-      </li>
-      <li id="nav-shop"><a href="https://shop.echook.uk" target="_blank">Shop</a></li>
-    </ul>
-  </nav>
-
-  <!-- HERO -->
-  <section id="hero" class="hero">
-    <div class="hero-content">
-      <h1>eChook</h1>
-      <p>A brand that started with Greenpower Telemetry, and is slowly evolving into a disparate collection of
-        (mostly) open source projects.
-      </p>
-    </div>
-  </section>
-
-  <!-- PROJECTS GRID -->
-  <section class="masonry-wrapper">
-    <div class="project-card">
-      <h2>Greenpower</h2>
-      <p>Complete open-source data logging and telemetry system tailored for F24 and F24+ teams. Gather Data, Log it,
-        watch it live in the pits, and analyse it later.</p>
-      <a class="button" href="greenpower.html">Explore Systems</a>
-    </div>
-
-    <div class="project-card">
-      <h2>eChook Shop and Blog</h2>
-      <p>Blog posts, alongside a source for eChook boards, telemetry components, and 3D printed designs that I've
-        thought others may
-        find useful.</p>
-      <a class="button" href="https://shop.echook.uk" target="_blank">Visit Shop</a>
-    </div>
-
-    <div class="project-card">
-      <h2>eChook BMS</h2>
-      <p>An open-source Battery Management Communications board for interfacing with manufactureres module level BMS
-        boards.</p>
-      <a class="button" href="echook-bms.html">View Project</a>
-    </div>
-
-    <div class="project-card">
-      <h2>Solar Pear</h2>
-      <p>A small project that started with building a tool to pair the best solar panels for my roof and controller,
-        then it snowballed a little...</p>
-      <a class="button" href="https://github.com/GryphonR/Solar-Pear" target="_blank">View on GitHub</a>
-    </div>
-  </section>
-
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-container">
-      <div class="footer-col">
-        <strong>Shop</strong><br>
-        <a href="https://www.greenpower.co.uk/product/340" target="_blank">Greenpower Store (kits)</a><br>
-        <a href="https://shop.echook.uk" target="_blank">eChook Shop (boards & prints)</a>
       </div>
-      <div class="footer-col">
-        <strong>Code & CAD</strong><br>
-        <a href="https://github.com/echook" target="_blank">GitHub</a><br>
-        <a href="https://www.printables.com/" target="_blank">Printables</a>
-      </div>
-      <div class="footer-col">
-        <strong>Support</strong><br>
-        <a href="https://docs.echook.uk" target="_blank">Documentation</a><br>
-        <a href="https://echook.boards.net" target="_blank">Community Forum</a>
+      <div class="card"><h3>Files and firmware</h3><p>The KiCad schematics and PCB are on GitHub, and so is the PlatformIO firmware.</p>
+        <div class="row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto"><a class="btn pri ext" href="https://github.com/eChook/BMS-Comms-Board">Hardware </a><a class="btn ext" href="https://github.com/GryphonR/TeslaBMSV2">Firmware </a></div>
       </div>
     </div>
-    <p>&copy; eChook</p>
-  </footer>
+  </div>
+</section>
+
+<section class="band energy" id="esphome" style="padding-block:clamp(28px,4vw,48px)">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:0">
+      <h2>ESPHome boards <span class="tag soon">COMING SOON</span></h2>
+      <p>Open source boards designed to run ESPHome. Details will go up here and on the blog when the first one is ready.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Other projects</h2>
+      <p>Most of these started as a fix for a problem of my own and then snowballed. Hardware designs are on GitHub and printable models are on Printables.</p>
+    </div>
+    <div class="two">
+      <div class="card"><h3>3D printed parts</h3><p>eChook Nano cases and sensor mounts, plus a few unrelated things like piano foot covers and an L-plate mount. The Greenpower parts are free to print from Printables, and everything can be bought ready printed.</p><a class="btn ext" href="https://shop.echook.uk">Buy printed </a></div>
+      <div class="card"><h3>Everything else</h3><p>Motor drivers, a motorbike logger and other experiments are on GitHub. Some are finished and some aren't.</p><a class="btn ext" href="https://github.com/eChook">eChook on GitHub </a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band energy" id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Latest news</h2>
+      <p>From the blog on the eChook shop. <a class="ext" href="https://shop.echook.uk/category/blog/">All posts </a></p>
+    </div>
+    <echook-news layout="cards" count="4" heading="" more-url="" style="--echook-news-font:inherit"></echook-news>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="mark" href="#top">eChook</a><p style="margin-top:10px;max-width:34ch">Greenpower telemetry, home energy tools and other (mostly) open source projects.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="https://www.greenpower.co.uk/product/340">Greenpower store (full kits)</a></li><li><a href="https://shop.echook.uk">eChook shop (boards, spares, prints)</a></li></ul></div>
+      <div><h4>Code and CAD</h4><ul><li><a href="https://github.com/eChook">GitHub</a></li><li><a href="https://www.printables.com/search?q=echook">Printables</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="https://docs.echook.uk">Documentation</a></li><li><a href="https://echook.boards.net">Community forum</a></li><li><a href="https://live.echook.uk">eChook Live</a></li></ul></div>
+    </div>
+    <div class="fine"><span>© 2026 eChook</span><a href="app_privacy_policy.html">App privacy policy</a></div>
+  </div>
+</footer>
 
 </body>
-
 </html>
