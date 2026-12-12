@@ -111,3 +111,67 @@ footer a:hover{color:#fff;text-decoration:underline}
 @media(max-width:700px){.routes,.two,.two.wide{grid-template-columns:minmax(0,1fr)}.routes{margin-top:72px}.nav{margin-left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{display:none}.route,.btn{transition:none}}
 echook-news{display:block;--echook-news-primary:#cb1557;--echook-news-bg:var(--surf);--echook-news-surface:var(--soft);--echook-news-text:var(--ink);--echook-news-muted:var(--mut);--echook-news-border:var(--line);--echook-news-font:inherit}
+/* section separation: alternate bands get a clearly different tone in dark mode, and every
+   section title starts with a short magenta bar so a new section is obvious when scrolling */
+:root{--alt:light-dark(#f4f4f5,#222225);--alt-line:light-dark(#e4e4e7,#34343a)}
+.energy{background:var(--alt);border-block:1px solid var(--alt-line)}
+.sec-head h2::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--p);margin-bottom:16px}
+.menu-btn,.more-btn{display:none}
+/* phones */
+@media(max-width:700px){
+  html{scroll-padding-top:64px}
+  .band{padding:56px 22px}
+  /* header: logo and a menu button instead of three rows of links */
+  .top .wrap{padding:10px 22px;gap:0}
+  .mark{font-size:24px}
+  .menu-btn{display:inline-flex;align-items:center;gap:10px;margin-left:auto;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid #333;background:#1c1c1c;color:#fafafa;font:600 15px system-ui,sans-serif;cursor:pointer}
+  .menu-btn .bars{width:16px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
+  .top.open .menu-btn .bars{box-shadow:none;background:var(--p)}
+  .nav{display:none;width:100%;margin:10px 0 4px;flex-direction:column;gap:0;font-size:17px}
+  .top.open .nav{display:flex}
+  .nav a{padding:12px 2px;border-top:1px solid #262626}
+  /* hero: shorter intro and a 2 by 2 grid of short tiles instead of five tall cards */
+  .hero{padding-top:44px}
+  .hero h1{font-size:40px}
+  .hero .lede{font-size:17px;margin-top:16px}
+  .routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:104px;padding-bottom:48px}
+  .route{padding:18px 14px 14px;gap:6px;justify-content:space-between;min-height:104px}
+  .route h3{font-size:19px}
+  .route h3 .tag{display:block;width:max-content;margin-top:6px}
+  .route p{display:none}
+  .route .go{font-size:13px}
+  .route:last-child{grid-column:1/-1;min-height:0}
+  .route:nth-child(n+3) .pad{display:none}
+  /* section heads */
+  .sec-head{margin-bottom:28px;gap:14px}
+  .sec-head p{font-size:16px}
+  /* Greenpower: compact key links, side-by-side icons in the steps, one grouped list for buying */
+  .keys{gap:10px}
+  .key{min-height:0;padding:14px 16px;gap:14px}
+  .key svg{width:40px;height:40px;padding:7px}
+  .key strong{font-size:21px}
+  .flow{margin-top:28px}
+  .step{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;padding:20px 18px}
+  .step svg{width:40px;height:40px;margin:0;grid-row:span 3}
+  .step h3{font-size:17px;align-self:center}
+  .step .note{grid-column:2}
+  .step .note .tag{flex:none}
+  .step p{font-size:14.5px}
+  .buy{margin-top:28px;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .buy .card{border:0;border-radius:0;padding:18px}
+  .buy .card+.card{border-top:1px solid var(--line)}
+  .buy .card{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px}
+  .buy .card h3{flex:1 1 0;font-size:17px}
+  .buy .card p{order:3;flex-basis:100%;font-size:14px}
+  .buy .card .btn{margin:0;align-self:center;min-height:40px;padding:8px 14px;font-size:14px}
+  .links{margin-top:28px;gap:8px}
+  .links .btn{min-height:40px;padding:8px 14px;font-size:14px}
+  /* home energy: smaller artwork */
+  .two{gap:14px}
+  .proj .art{height:112px;border-bottom:0}
+  /* BMS: first three features, the rest behind a button */
+  .clamp:not(.open) li:nth-child(n+4){display:none}
+  .more-btn{display:inline-flex;align-self:flex-start;margin-top:4px;padding:6px 0;border:0;background:none;color:var(--pk);font:600 14px system-ui,sans-serif;cursor:pointer}
+  .card{padding:20px 18px}
+  .fgrid{gap:28px 20px}
+}

@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
 <script src="scripts/board.js" defer></script>
+<script src="scripts/site.js" defer></script>
 <script src="widgets/echook-news.js" defer></script>
 </head>
 <body>
@@ -24,7 +25,8 @@
 <header class="top">
   <div class="wrap">
     <a class="mark" href="#top">eChook</a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
       <a href="#greenpower">Greenpower</a>
       <a href="#energy">Home energy</a>
       <a href="#bms">BMS</a>
@@ -141,13 +143,14 @@
     </div>
     <div class="two wide">
       <div class="card"><h3>What's on the board</h3>
-        <ul class="feat">
+        <ul class="feat clamp" id="bms-feat">
           <li>Teensy 4.1 with SD card logging, real-time clock timestamps and an I2C header for an OLED display.</li>
           <li>Three CAN buses, all ESD protected, one electrically isolated for battery module comms, each with switchable termination.</li>
           <li>Isolated 5 V UART for Tesla battery modules, plus RS-485 / Modbus for Victron and other industrial kit.</li>
           <li>Four 12 V 5 A high side drivers (monitored) and four 5 A low side drivers (PWM ready), with over-current, short circuit and over-temperature protection.</li>
           <li>Inputs protected up to 24 V, a warning buzzer and a very bright red warning LED.</li>
         </ul>
+        <button class="more-btn" type="button" aria-expanded="false" aria-controls="bms-feat">Show all features</button>
       </div>
       <div class="card"><h3>Files and firmware</h3><p>The KiCad schematics and PCB are on GitHub, and so is the PlatformIO firmware.</p>
         <div class="row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto"><a class="btn pri ext" href="https://github.com/eChook/BMS-Comms-Board">Hardware </a><a class="btn ext" href="https://github.com/GryphonR/TeslaBMSV2">Firmware </a></div>

@@ -39,8 +39,8 @@
     const cw = 64, ch = 26;
     const sy = hubY + ch / 2 + 8;
 
-    // first-row pads only, left to right
-    let pads = [...routes.querySelectorAll('.pad')].map(p => {
+    // first-row pads only, left to right (pads hidden by CSS on small screens are skipped)
+    let pads = [...routes.querySelectorAll('.pad')].filter(p => p.offsetWidth).map(p => {
       const r = p.getBoundingClientRect();
       return { x: r.left - H.left + r.width / 2, y: r.top - H.top + r.height / 2 };
     });
